@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CineVerse – Genres | AmanSonu Studios</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* RESET */
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+
+/* BODY */
+body{
+background:#000;
+color:#fff;
+overflow-x:hidden;
+}
+
+/* SPLASH SCREEN */
+#splash{
+position:fixed;
+top:0;left:0;
+width:100%;height:100%;
+background:#000;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+z-index:2000;
+animation:fadeOut 2.5s forwards;
+}
+
+#splash h1{
+font-size:40px;
+color:#ff0066;
+opacity:0;
+animation:fadeIn 1.5s forwards;
+}
+
+#splash p{
+font-size:20px;
+margin-top:10px;
+opacity:0;
+animation:fadeIn 2s forwards;
+color:#fff;
+}
+
+@keyframes fadeIn{
+to{opacity:1;}
+}
+
+@keyframes fadeOut{
+0%{opacity:1;}
+80%{opacity:0;}
+100%{opacity:0;visibility:hidden;}
+}
+
+/* NAVBAR */
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 40px;
+background:rgba(0,0,0,0.7);
+backdrop-filter:blur(10px);
+position:sticky;
+top:0;
+z-index:100;
+}
+
+nav h1{
+color:#ff0066;
+font-size:28px;
+font-weight:700;
+}
+
+nav a{
+color:#fff;
+margin-left:20px;
+text-decoration:none;
+font-weight:500;
+transition:0.3s;
+padding-bottom:5px;
+}
+
+nav a:hover{
+color:#ff0066;
+}
+
+nav a.active{
+border-bottom:2px solid #ff0066;
+}
+
+/* HERO */
+.hero{
+  height:40vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:20px;
+
+  background:
+    linear-gradient(rgba(0,0,0,0.85), rgba(0,0,0,0.85)),
+  url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba')
+  center/cover no-repeat;
+
+  text-shadow:0 0 20px #000;
+}
+
+.hero h2{
+font-size:48px;
+}
+
+/* GENRE BUTTONS */
+.genre-buttons{
+text-align:center;
+margin:40px 0;
+}
+
+.genre-buttons button{
+padding:12px 25px;
+margin:10px;
+border:none;
+border-radius:25px;
+background:#ff0066;
+color:#fff;
+cursor:pointer;
+font-size:16px;
+transition:0.3s;
+}
+
+.genre-buttons button:hover{
+background:#d90452;
+transform:scale(1.05);
+}
+
+/* MOVIE GRID */
+.movies{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:25px;
+padding:20px 40px;
+}
+
+.card{
+background:rgba(255,255,255,0.08);
+backdrop-filter:blur(12px);
+border:1px solid rgba(255,255,255,0.2);
+border-radius:15px;
+padding:15px;
+transition:0.3s;
+text-align:center;
+}
+
+.card:hover{
+transform:scale(1.05);
+box-shadow:0 0 25px rgba(255,0,102,0.4);
+}
+
+.card img{
+width:100%;
+height:330px;
+object-fit:cover;
+border-radius:10px;
+}
+
+.card h3{
+margin:10px 0;
+color:#ff4d88;
+}
+
+/* RECOMMENDED SECTION */
+.recommended{
+padding:40px;
+max-width:900px;
+margin:auto;
+}
+
+.recommended h3{
+color:#ff4d88;
+font-size:28px;
+margin-bottom:20px;
+}
+
+.recommended p{
+opacity:0.8;
+}
+
+/* FOOTER */
+footer{
+text-align:center;
+padding:20px;
+background:#111;
+margin-top:40px;
+}
+
+footer .socials a{
+margin:0 10px;
+color:#ff4d88;
+font-size:20px;
+text-decoration:none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- SPLASH -->
+<div id="splash">
+<h1>AmanSonu Studios Presents</h1>
+<p>CineVerse</p>
+</div>
+
+<!-- NAVBAR -->
+<nav>
+<h1>CineVerse</h1>
+<div>
+<a href="index.html">Home</a>
+<a href="movies.html">Movies</a>
+<a href="genres.html" class="active">Genres</a>
+<a href="about.html">About</a>
+</div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+<h2>Choose Your Genre</h2>
+</div>
+
+<!-- GENRE BUTTONS -->
+<div class="genre-buttons">
+<button onclick="filterGenre('all')">All</button>
+<button onclick="filterGenre('sci-fi')">Sci‑Fi</button>
+<button onclick="filterGenre('action')">Action</button>
+<button onclick="filterGenre('adventure')">Adventure</button>
+<button onclick="filterGenre('superhero')">Superhero</button>
+<button onclick="filterGenre('thriller')">Thriller</button>
+</div>
+
+<!-- MOVIE CARDS -->
+<div class="movies">
+
+<div class="card" data-genre="sci-fi thriller">
+<img src="https://m.media-amazon.com/images/I/81p+xe8cbnL._AC_SY679_.jpg">
+<h3>Inception</h3>
+</div>
+
+<div class="card" data-genre="sci-fi adventure">
+<img src="https://image.tmdb.org/t/p/w500/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg">
+<h3>Interstellar</h3>
+</div>
+
+<div class="card" data-genre="sci-fi adventure">
+<img src="https://upload.wikimedia.org/wikipedia/en/9/95/Avatar_Fire_and_Ash_poster.jpeg">
+<h3>Avatar</h3>
+</div>
+
+<div class="card" data-genre="superhero action thriller">
+<img src="https://image.tmdb.org/t/p/w500/qJ2tW6WMUDux911r6m7haRef0WH.jpg">
+<h3>The Dark Knight</h3>
+</div>
+
+<div class="card" data-genre="sci-fi action">
+<img src="https://image.tmdb.org/t/p/w500/d5NXSklXo0qyIYkgV94XAgMIckC.jpg">
+<h3>Dune</h3>
+</div>
+
+</div>
+
+<!-- RECOMMENDED SECTION -->
+<div class="recommended">
+<h3>Recommended For You</h3>
+<p>
+Based on your interest in Sci‑Fi, Action, and Adventure, we recommend exploring the Movies page for full trailers, ratings, and detailed descriptions.
+</p>
+
+<button class="genre-buttons button" onclick="window.location.href='movies.html'">Explore Movies</button>
+</div>
+
+<!-- FOOTER -->
+<footer>
+<div class="socials">
+<a href="#">⧉</a>
+<a href="#">✦</a>
+<a href="#">✪</a>
+</div>
+<p>© 2026 AmanSonu Studios · All Rights Reserved.</p>
+</footer>
+
+<script>
+function filterGenre(genre){
+const cards = document.querySelectorAll(".card");
+
+cards.forEach(card=>{
+let genres = card.dataset.genre;
+
+if(genre === "all"){
+card.style.display = "block";
+}
+else if(genres.includes(genre)){
+card.style.display = "block";
+}
+else{
+card.style.display = "none";
+}
+});
+}
+</script>
+
+</body>
+</html>

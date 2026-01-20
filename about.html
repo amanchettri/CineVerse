@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CineVerse – About | Aman_Sonu Studios</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* RESET */
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+
+/* BODY */
+body{
+background:#000;
+color:#fff;
+overflow-x:hidden;
+}
+
+/* SPLASH SCREEN */
+#splash{
+position:fixed;
+top:0;left:0;
+width:100%;height:100%;
+background:#000;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+z-index:2000;
+animation:fadeOut 2.5s forwards;
+}
+
+#splash h1{
+font-size:40px;
+color:#ff0066;
+opacity:0;
+animation:fadeIn 1.5s forwards;
+}
+
+#splash p{
+font-size:20px;
+margin-top:10px;
+opacity:0;
+animation:fadeIn 2s forwards;
+color:#fff;
+}
+
+@keyframes fadeIn{
+to{opacity:1;}
+}
+
+@keyframes fadeOut{
+0%{opacity:1;}
+80%{opacity:0;}
+100%{opacity:0;visibility:hidden;}
+}
+
+/* NAVBAR */
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 40px;
+background:rgba(0,0,0,0.7);
+backdrop-filter:blur(10px);
+position:sticky;
+top:0;
+z-index:100;
+}
+
+nav h1{
+color:#ff0066;
+font-size:28px;
+font-weight:700;
+}
+
+nav a{
+color:#fff;
+margin-left:20px;
+text-decoration:none;
+font-weight:500;
+transition:0.3s;
+padding-bottom:5px;
+}
+
+nav a:hover{
+color:#ff0066;
+}
+
+nav a.active{
+border-bottom:2px solid #ff0066;
+}
+
+/* HERO */
+.hero{
+height:40vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+background:url('https://images.unsplash.com/photo-1524985069026-dd778a71c7b4') center/cover no-repeat;
+text-shadow:0 0 20px #000;
+}
+
+.hero h2{
+font-size:48px;
+}
+
+/* CONTENT */
+section{
+padding:40px;
+max-width:900px;
+margin:auto;
+}
+
+h3{
+color:#ff4d88;
+font-size:28px;
+margin-top:30px;
+}
+
+p{
+line-height:1.7;
+font-size:17px;
+opacity:0.9;
+}
+
+ul{
+margin-top:10px;
+line-height:1.8;
+}
+
+/* CREATOR BOX */
+.creator-box{
+margin-top:30px;
+padding:20px;
+background:rgba(255,255,255,0.08);
+border-radius:15px;
+border:1px solid rgba(255,255,255,0.2);
+backdrop-filter:blur(10px);
+}
+
+.creator-box h4{
+color:#ff4d88;
+font-size:22px;
+margin-bottom:10px;
+}
+
+/* BUTTON */
+.btn{
+padding:12px 25px;
+background:#ff0066;
+border:none;
+border-radius:25px;
+color:#fff;
+cursor:pointer;
+margin-top:20px;
+font-size:16px;
+transition:0.3s;
+}
+
+.btn:hover{
+background:#d90452;
+transform:scale(1.05);
+}
+
+/* FOOTER */
+footer{
+text-align:center;
+padding:20px;
+background:#111;
+margin-top:40px;
+}
+
+footer .socials a{
+margin:0 10px;
+color:#ff4d88;
+font-size:20px;
+text-decoration:none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- SPLASH -->
+<div id="splash">
+<h1>Aman_Sonu Studios Presents</h1>
+<p>CineVerse</p>
+</div>
+
+<!-- NAVBAR -->
+<nav>
+<h1>CineVerse</h1>
+<div>
+<a href="index.html">Home</a>
+<a href="movies.html">Movies</a>
+<a href="genres.html">Genres</a>
+<a href="about.html" class="active">About</a>
+</div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+<h2>About CineVerse</h2>
+</div>
+
+<!-- CONTENT -->
+<section>
+
+<h3>What is CineVerse?</h3>
+<p>
+CineVerse is a cinematic platform created to celebrate the art of filmmaking.  
+It brings together the best movies, genres, trailers, and ratings into one immersive experience.
+</p>
+
+<h3>Our Mission</h3>
+<p>
+To deliver a visually stunning, modern, and interactive movie‑browsing experience that inspires creativity and passion for cinema.
+</p>
+
+<h3>Why CineVerse Was Created</h3>
+<p>
+CineVerse was built to:
+</p>
+<ul>
+<li>Help users discover amazing films</li>
+<li>Provide a clean and modern interface</li>
+<li>Offer genre‑based filtering</li>
+<li>Show trailers and ratings in one place</li>
+<li>Create a cinematic digital universe</li>
+</ul>
+
+<h3>Meet the Creator</h3>
+<div class="creator-box">
+<h4>AmanSonu Studios</h4>
+<p>
+A creative studio passionate about movies, design, and immersive digital experiences.  
+CineVerse is a passion project crafted with love, detail, and a deep appreciation for cinema.
+</p>
+</div>
+
+<h3>Timeline of Cinema</h3>
+<ul>
+<li><b>1890s:</b> Silent films begin</li>
+<li><b>1920s:</b> First sound films</li>
+<li><b>1950s:</b> Color cinema becomes mainstream</li>
+<li><b>1990s:</b> CGI revolution begins</li>
+<li><b>2000s–Present:</b> Blockbusters, streaming, and cinematic universes</li>
+</ul>
+
+<button class="btn" onclick="window.location.href='movies.html'">Start Exploring</button>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+<div class="socials">
+<a href="#">⧉</a>
+<a href="#">✦</a>
+<a href="#">✪</a>
+</div>
+<p>© 2026 Aman_Sonu Studios · All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>

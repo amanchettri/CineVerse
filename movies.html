@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CineVerse – Movies | AmanSonu Studios</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* RESET */
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+
+/* BODY */
+body{
+background:#000;
+color:#fff;
+overflow-x:hidden;
+}
+
+/* SPLASH SCREEN */
+#splash{
+position:fixed;
+top:0;left:0;
+width:100%;height:100%;
+background:#000;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+z-index:2000;
+animation:fadeOut 2.5s forwards;
+}
+
+#splash h1{
+font-size:40px;
+color:#ff0066;
+opacity:0;
+animation:fadeIn 1.5s forwards;
+}
+
+#splash p{
+font-size:20px;
+margin-top:10px;
+opacity:0;
+animation:fadeIn 2s forwards;
+color:#fff;
+}
+
+@keyframes fadeIn{
+to{opacity:1;}
+}
+
+@keyframes fadeOut{
+0%{opacity:1;}
+80%{opacity:0;}
+100%{opacity:0;visibility:hidden;}
+}
+
+/* NAVBAR */
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 40px;
+background:rgba(0,0,0,0.7);
+backdrop-filter:blur(10px);
+position:sticky;
+top:0;
+z-index:100;
+}
+
+nav h1{
+color:#ff0066;
+font-size:28px;
+font-weight:700;
+}
+
+nav a{
+color:#fff;
+margin-left:20px;
+text-decoration:none;
+font-weight:500;
+transition:0.3s;
+padding-bottom:5px;
+}
+
+nav a:hover{
+color:#ff0066;
+}
+
+nav a.active{
+border-bottom:2px solid #ff0066;
+}
+
+/* HERO */
+.hero{
+  height:40vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:20px;
+
+ background:
+  linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)),
+  url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba')
+  center/cover no-repeat;
+}
+
+.hero h2{
+font-size:48px;
+}
+
+/* SEARCH BAR */
+.search-box{
+margin:20px auto;
+max-width:450px;
+display:flex;
+gap:10px;
+}
+
+.search-box input{
+width:100%;
+padding:10px 15px;
+border-radius:25px;
+border:none;
+outline:none;
+font-size:16px;
+}
+
+.search-box button{
+padding:10px 20px;
+border:none;
+border-radius:25px;
+background:#ff0066;
+color:#fff;
+cursor:pointer;
+}
+
+/* MOVIE SECTION */
+section{
+padding:50px 40px;
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:25px;
+}
+
+/* MOVIE CARD */
+.card{
+background:rgba(255,255,255,0.08);
+backdrop-filter:blur(12px);
+border:1px solid rgba(255,255,255,0.2);
+border-radius:15px;
+padding:15px;
+transition:0.3s;
+box-shadow:0 0 20px rgba(255,0,102,0.2);
+}
+
+.card:hover{
+transform:scale(1.05);
+box-shadow:0 0 25px rgba(255,0,102,0.4);
+}
+
+.card img{
+width:100%;
+border-radius:10px;
+height:330px;
+object-fit:cover;
+}
+
+.card h3{
+margin:10px 0;
+color:#ff4d88;
+}
+
+.card p{
+font-size:14px;
+opacity:0.8;
+}
+
+/* TRAILER */
+.trailer{
+margin-top:10px;
+border-radius:10px;
+overflow:hidden;
+}
+
+/* RATING */
+.rating span{
+font-size:22px;
+cursor:pointer;
+color:#555;
+transition:0.2s;
+}
+
+.rating span.selected{
+color:#ffd700;
+}
+
+/* CREATOR BADGE */
+.creator-badge{
+position:fixed;
+bottom:20px;
+right:20px;
+background:rgba(255,255,255,0.1);
+padding:10px 20px;
+border-radius:20px;
+border:1px solid rgba(255,255,255,0.2);
+backdrop-filter:blur(10px);
+font-size:14px;
+color:#ff4d88;
+}
+
+/* WATERMARK */
+.watermark{
+position:fixed;
+bottom:20px;
+left:20px;
+opacity:0.3;
+font-size:14px;
+color:#ff4d88;
+}
+
+/* BACK TO TOP */
+#topBtn{
+position:fixed;
+bottom:80px;
+right:20px;
+padding:12px 18px;
+background:#ff0066;
+border:none;
+border-radius:50%;
+color:#fff;
+cursor:pointer;
+display:none;
+}
+
+/* FOOTER */
+footer{
+text-align:center;
+padding:20px;
+background:#111;
+margin-top:40px;
+}
+
+footer .socials a{
+margin:0 10px;
+color:#ff4d88;
+font-size:20px;
+text-decoration:none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- SPLASH -->
+<div id="splash">
+<h1>AmanSonu Studios Presents</h1>
+<p>CineVerse</p>
+</div>
+
+<!-- NAVBAR -->
+<nav>
+<h1>CineVerse</h1>
+<div>
+<a href="index.html">Home</a>
+<a href="movies.html" class="active">Movies</a>
+<a href="genres.html">Genres</a>
+<a href="about.html">About</a>
+</div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+<h2>Featured Movies</h2>
+</div>
+
+<!-- SEARCH -->
+<div class="search-box">
+<input type="text" id="search" placeholder="Search movies...">
+<button onclick="searchMovies()">Search</button>
+<button onclick="clearSearch()">Clear</button>
+</div>
+
+<!-- MOVIE CARDS -->
+<section>
+<div class="cards">
+
+<!-- MOVIE 1 -->
+<div class="card" data-title="inception">
+<img src="https://m.media-amazon.com/images/I/81p+xe8cbnL._AC_SY679_.jpg">
+<h3>Inception</h3>
+<p>A mind-bending thriller exploring dreams within dreams.</p>
+<div class="rating" data-key="Inception">
+<span data-value="1">★</span>
+<span data-value="2">★</span>
+<span data-value="3">★</span>
+<span data-value="4">★</span>
+<span data-value="5">★</span>
+</div>
+<div class="trailer">
+<a class="watch-btn"
+   href="https://www.youtube.com/watch?v=YoHD9XEInc0"
+   target="_blank">
+   ▶ Watch Trailer
+</a>
+</div>
+</div>
+
+<!-- MOVIE 2 -->
+<div class="card" data-title="interstellar">
+<img src="https://image.tmdb.org/t/p/w500/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg">
+<h3>Interstellar</h3>
+<p>A breathtaking journey through space and time.</p>
+<div class="rating" data-key="Interstellar">
+<span data-value="1">★</span>
+<span data-value="2">★</span>
+<span data-value="3">★</span>
+<span data-value="4">★</span>
+<span data-value="5">★</span>
+</div>
+<div class="trailer">
+<a class="watch-btn"
+   href="https://www.youtube.com/watch?v=zSWdZVtXT7E"
+   target="_blank">
+   ▶ Watch Trailer
+</a>
+</div>
+</div>
+
+<!-- MOVIE 3 -->
+<div class="card" data-title="avatar">
+<img src="https://media.gv.com.sg/imagesresize/img3128.jpg">
+<h3>Avatar</h3>
+<p>A visually stunning sci-fi epic set on Pandora.</p>
+<div class="rating" data-key="Avatar">
+<span data-value="1">★</span>
+<span data-value="2">★</span>
+<span data-value="3">★</span>
+<span data-value="4">★</span>
+<span data-value="5">★</span>
+</div>
+<div class="trailer">
+<a class="watch-btn"
+   href="https://www.youtube.com/watch?v=5PSNL1qE6VY"
+   target="_blank">
+   ▶ Watch Trailer
+</a>
+</div>
+</div>
+
+<!-- MOVIE 4 -->
+<div class="card" data-title="dark knight">
+<img src="https://image.tmdb.org/t/p/w500/qJ2tW6WMUDux911r6m7haRef0WH.jpg">
+<h3>The Dark Knight</h3>
+<p>Batman faces his greatest challenge in Gotham.</p>
+<div class="rating" data-key="DarkKnight">
+<span data-value="1">★</span>
+<span data-value="2">★</span>
+<span data-value="3">★</span>
+<span data-value="4">★</span>
+<span data-value="5">★</span>
+</div>
+<div class="trailer">
+<a class="watch-btn"
+   href="https://www.youtube.com/watch?v=EXeTwQWrcwY"
+   target="_blank">
+   ▶ Watch Trailer
+</a>
+</div>
+</div>
+
+<!-- MOVIE 5 -->
+<div class="card" data-title="dune">
+<img src="https://image.tmdb.org/t/p/w500/d5NXSklXo0qyIYkgV94XAgMIckC.jpg">
+<h3>Dune</h3>
+<p>An epic saga of prophecy, power, and destiny.</p>
+<div class="rating" data-key="Dune">
+<span data-value="1">★</span>
+<span data-value="2">★</span>
+<span data-value="3">★</span>
+<span data-value="4">★</span>
+<span data-value="5">★</span>
+</div>
+<div class="trailer">
+<a class="watch-btn"
+   href="https://www.youtube.com/watch?v=n9xhJrPXop4"
+   target="_blank">
+   ▶ Watch Trailer
+</a>
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- CREATOR BADGE -->
+<div class="creator-badge">Created by AmanSonu Studios</div>
+
+<!-- WATERMARK -->
+<div class="watermark">AmanSonu Studios</div>
+
+<!-- BACK TO TOP -->
+<button id="topBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<!-- FOOTER -->
+<footer>
+<div class="socials">
+<a href="#">⧉</a>
+<a href="#">✦</a>
+<a href="#">✪</a>
+</div>
+<p>© 2026 AmanSonu Studios · All Rights Reserved.</p>
+</footer>
+
+<script>
+// SHOW BACK TO TOP BUTTON
+window.onscroll = () => {
+document.getElementById("topBtn").style.display =
+window.scrollY > 300 ? "block" : "none";
+};
+
+// SEARCH FUNCTION
+function searchMovies() {
+const query = document.getElementById("search").value.toLowerCase().trim();
+const cards = document.querySelectorAll(".card");
+
+cards.forEach(card => {
+const title = card.dataset.title.toLowerCase();
+card.style.display = title.includes(query) ? "block" : "none";
+});
+}
+
+document.getElementById("search").addEventListener("input", searchMovies);
+
+function clearSearch() {
+document.getElementById("search").value = "";
+searchMovies();
+}
+
+// RATING SYSTEM
+document.querySelectorAll(".rating").forEach(rating=>{
+const key = rating.dataset.key;
+const saved = localStorage.getItem(key);
+const stars = rating.querySelectorAll("span");
+
+if(saved){
+stars.forEach(s=>{
+if(s.dataset.value <= saved) s.classList.add("selected");
+});
+}
+
+stars.forEach(star=>{
+star.onclick = () => {
+localStorage.setItem(key, star.dataset.value);
+stars.forEach(s=>{
+s.classList.toggle("selected", s.dataset.value <= star.dataset.value);
+});
+};
+});
+});
+</script>
+
+</body>
+</html>
+Attachments area
+Preview YouTube video Inception (2010) Official Trailer #1 - Christopher Nolan Movie HDPreview YouTube video Inception (2010) Official Trailer #1 - Christopher Nolan Movie HD
+
+Preview YouTube video Interstellar - Trailer - Official Warner Bros. UKPreview YouTube video Interstellar - Trailer - Official Warner Bros. UK
+
+Preview YouTube video Avatar | Official Trailer (HD) | 20th Century FOXPreview YouTube video Avatar | Official Trailer (HD) | 20th Century FOX
+
+Preview YouTube video The Dark Knight (2008) Official Trailer #1 - Christopher Nolan Movie HDPreview YouTube video The Dark Knight (2008) Official Trailer #1 - Christopher Nolan Movie HD
+
+Preview YouTube video Dune Official TrailerPreview YouTube video Dune Official Trailer

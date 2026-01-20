@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CineVerse – Home | AmanSonu Studios</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* RESET */
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+
+/* BODY */
+body{
+background:#000;
+color:#fff;
+overflow-x:hidden;
+}
+
+/* SPLASH SCREEN */
+#splash{
+position:fixed;
+top:0;left:0;
+width:100%;height:100%;
+background:#000;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+z-index:2000;
+animation:fadeOut 2.5s forwards;
+}
+
+#splash h1{
+font-size:40px;
+color:#ff0066;
+opacity:0;
+animation:fadeIn 1.5s forwards;
+}
+
+#splash p{
+font-size:20px;
+margin-top:10px;
+opacity:0;
+animation:fadeIn 2s forwards;
+color:#fff;
+}
+
+@keyframes fadeIn{
+to{opacity:1;}
+}
+
+@keyframes fadeOut{
+0%{opacity:1;}
+80%{opacity:0;}
+100%{opacity:0;visibility:hidden;}
+}
+
+/* NAVBAR */
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 40px;
+background:rgba(0,0,0,0.7);
+backdrop-filter:blur(10px);
+position:sticky;
+top:0;
+z-index:100;
+}
+
+nav h1{
+color:#ff0066;
+font-size:28px;
+font-weight:700;
+}
+
+nav a{
+color:#fff;
+margin-left:20px;
+text-decoration:none;
+font-weight:500;
+transition:0.3s;
+padding-bottom:5px;
+}
+
+nav a:hover{
+color:#ff0066;
+}
+
+nav a.active{
+border-bottom:2px solid #ff0066;
+}
+
+/* HERO */
+.hero{
+height:60vh;
+background:url('https://images.unsplash.com/photo-1524985069026-dd778a71c7b4') center/cover no-repeat;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-shadow:0 0 20px #000;
+padding:20px;
+}
+
+.hero h2{
+font-size:50px;
+}
+
+.hero p{
+font-size:18px;
+width:60%;
+text-align:center;
+margin-top:10px;
+}
+
+/* BUTTONS */
+.btn{
+padding:12px 25px;
+background:#ff0066;
+border:none;
+border-radius:25px;
+color:#fff;
+cursor:pointer;
+margin:10px;
+font-size:16px;
+transition:0.3s;
+}
+
+.btn:hover{
+background:#d90452;
+transform:scale(1.05);
+}
+
+/* SECTIONS */
+section{
+padding:40px;
+max-width:1000px;
+margin:auto;
+}
+
+h3{
+color:#ff4d88;
+font-size:28px;
+margin-bottom:10px;
+}
+
+/* GENRES */
+.genre-box{
+display:flex;
+gap:20px;
+flex-wrap:wrap;
+margin-top:20px;
+}
+
+.genre{
+background:rgba(255,255,255,0.08);
+padding:15px 25px;
+border-radius:20px;
+border:1px solid rgba(255,255,255,0.2);
+backdrop-filter:blur(10px);
+}
+
+/* TOP MOVIES PREVIEW */
+.preview{
+display:flex;
+gap:20px;
+overflow-x:auto;
+padding-bottom:10px;
+}
+
+.preview img{
+width:180px;
+height:260px;
+object-fit:cover;
+border-radius:10px;
+box-shadow:0 0 15px rgba(255,0,102,0.3);
+}
+
+/* FOOTER */
+footer{
+text-align:center;
+padding:20px;
+background:#111;
+margin-top:40px;
+}
+
+footer .socials a{
+margin:0 10px;
+color:#ff4d88;
+font-size:20px;
+text-decoration:none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- SPLASH -->
+<div id="splash">
+<h1>AmanSonu Studios Presents</h1>
+<p>CineVerse</p>
+</div>
+
+<!-- NAVBAR -->
+<nav>
+<h1>CineVerse</h1>
+<div>
+<a href="index.html" class="active">Home</a>
+<a href="movies.html">Movies</a>
+<a href="genres.html">Genres</a>
+<a href="about.html">About</a>
+</div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+<h2>Welcome to CineVerse</h2>
+<p>Your cinematic universe crafted with passion by AmanSonu Studios.</p>
+
+<button class="btn" onclick="window.location.href='movies.html'">Explore Movies</button>
+<button class="btn" onclick="window.location.href='genres.html'">Browse Genres</button>
+<button class="btn" onclick="window.location.href='about.html'">About CineVerse</button>
+</div>
+
+<!-- HISTORY -->
+<section>
+<h3>History of Cinema</h3>
+<p>
+Cinema began in the late 1800s with silent films and evolved into one of the most powerful storytelling mediums.
+From black‑and‑white classics to today’s CGI‑powered blockbusters, movies have shaped culture, emotion, and imagination.
+</p>
+</section>
+
+<!-- GENRES -->
+<section>
+<h3>Featured Genres</h3>
+<div class="genre-box">
+<div class="genre">Sci‑Fi</div>
+<div class="genre">Action</div>
+<div class="genre">Adventure</div>
+<div class="genre">Thriller</div>
+<div class="genre">Superhero</div>
+</div>
+</section>
+
+<!-- TOP MOVIES -->
+<section>
+<h3>Top Movies Preview</h3>
+<div class="preview">
+<img src="https://m.media-amazon.com/images/I/81p+xe8cbnL._AC_SY679_.jpg">
+<img src="https://image.tmdb.org/t/p/w500/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTZaqrvTEqG0RQTHiAOaEhsYN_WqKDT2AVrXtFJaILo8qlEns65TWJp1KS9wf5Q9-X8XdBl&s=10">
+<img src="https://image.tmdb.org/t/p/w500/qJ2tW6WMUDux911r6m7haRef0WH.jpg">
+<img src="https://image.tmdb.org/t/p/w500/d5NXSklXo0qyIYkgV94XAgMIckC.jpg">
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+<div class="socials">
+<a href="#">⧉</a>
+<a href="#">✦</a>
+<a href="#">✪</a>
+</div>
+<p>© 2026 AmanSonu Studios · All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>
